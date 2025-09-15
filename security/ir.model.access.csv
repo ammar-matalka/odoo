@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_real_estate_user,real.estate.user,model_real_estate,,1,1,1,0
+access_property_type_user,property.type.user,model_real_estate_property_type,,1,1,1,0

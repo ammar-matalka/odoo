@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_real_estate_main" name="Real Estate" sequence="10"/>
+    <menuitem id="menu_real_estate_properties" name="Properties" parent="menu_real_estate_main" sequence="10"/>
+
+    <!-- Action for Properties -->
+    <record id="action_real_estate" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">real.estate</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first property!
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item for Properties -->
+    <menuitem id="menu_real_estate_properties_list" 
+              name="All Properties" 
+              parent="menu_real_estate_properties"
+              action="action_real_estate"
+              sequence="10"/>
+
+    <!-- Form View -->
+    <record id="view_real_estate_form" model="ir.ui.view">
+        <field name="name">real.estate.form</field>
+        <field name="model">real.estate</field>
+        <field name="arch" type="xml">
+            <form string="Real Estate Property">
+                <header>
+                    <button name="action_sold" string="Mark as Sold" type="object" class="btn-primary"/>
+                    <button name="action_unsold" string="Mark as Not Sold" type="object" class="btn-secondary"/>
+                    <field name="state"/>
+                    <button name="action_delete" string="Delete Property" type="object" class="btn-danger" confirm="Are you sure you want to delete this property?"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="property_type_id"/>
+                            <field name="location"/>
+                            <field name="price"/>
+                            <field name="state"/>
+                        </group>
+                        <group>
+                            <field name="salesperson_id"/>
+                            <field name="buyer_id"/>
+                            <field name="date_availability"/>
+                            <field name="date_sold"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Details">
+                            <group>
+                                <field name="description"/>
+                                <field name="has_garage"/>
+                                <field name="bedrooms"/>
+                                <field name="bathrooms"/>
+                            </group>
+                        </page>
+                        <page string="Areas">
+                            <group>
+                                <field name="living_area"/>
+                                <field name="garden_area"/>
+                                <field name="total_area" readonly="1"/>
+                                <field name="area"/>
+                            </group>
+                        </page>
+                        <page string="Prices">
+                            <group>
+                                <field name="expected_price"/>
+                                <field name="selling_price"/>
+                                <field name="price"/>
+                                <field name="best_offer" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Image">
+                            <group>
+                                <field name="image" widget="image" class="oe_avatar"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_real_estate_list" model="ir.ui.view">
+        <field name="name">real.estate.list</field>
+        <field name="model">real.estate</field>
+        <field name="arch" type="xml">
+            <list string="Properties">
+                <field name="name"/>
+                <field name="property_type_id"/>
+                <field name="location"/>
+                <field name="state"/>
+                <field name="price"/>
+                <field name="selling_price"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_real_estate_kanban" model="ir.ui.view">
+        <field name="name">real.estate.kanban</field>
+        <field name="model">real.estate</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <strong><field name="name"/></strong>
+                                <div>Type: <field name="property_type_id"/></div>
+                                <div>Location: <field name="location"/></div>
+                                <div>Price: <field name="price"/></div>
+                                <div>Status: <field name="state"/></div>
+                                <div>
+                                    <img t-if="record.image" t-att-src="'data:image/png;base64,' + record.image" width="100" height="100" />
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

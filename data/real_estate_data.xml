@@ -1,0 +1,8 @@
+<odoo>
+    <record id="property_type_1" model="real.estate.property.type">
+        <field name="name">Apartment</field>
+    </record>
+    <record id="property_type_2" model="real.estate.property.type">
+        <field name="name">House</field>
+    </record>
+</odoo>
